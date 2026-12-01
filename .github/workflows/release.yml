@@ -8,17 +8,10 @@ on:
 jobs:
   build-release:
     runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: ./unimo
-
-    env:
-      ANDROID_API_LEVEL: 35
-      KEY_ALIAS: unimo
 
     steps:
       - name: Checkout repository
-      - uses: actions/checkout@v4
+        uses: actions/checkout@v4
 
       - name: Set up JDK 17
         uses: actions/setup-java@v5
@@ -43,34 +36,27 @@ jobs:
           path: /tmp/gradle-wrapper
           key: gradle-wrapper-${{ hashFiles('gradle-wrapper.properties') }}
 
-      - name: Install Gradle
-        run: |
-          chmod +x gradlew
-          ./gradlew wrapper --gradle-distribution-url=https://services.gradle.org/distributions/gradle-8.11.1-all.zip || true
-
-      - name: Grant execute permission for gradlew
+      - name: Install Gradle wrapper
         run: chmod +x gradlew
 
       - name: Download and unpack keystore from GitHub Secrets
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > ./unimo-upload-keystore.jks
-          keytool -list -v -keystore ./unimo-upload-keystore.jks -alias ${{ env.KEY_ALIAS }} -storepass ${{ secrets.KEYSTORE_PASSWORD }} -keypass ${{ secrets.KEY_PASSWORD }}
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > ./upload-keystore.jks
+          keytool -list -v -keystore ./upload-keystore.jks -alias ${{ env.KEY_ALIAS }} -storepass ${{ secrets.KEYSTORE_PASSWORD }} -keypass ${{ secrets.KEY_PASSWORD }}
 
       - name: Assemble release APK
-        run: |
-          ./gradlew clean assembleRelease
+        run: ./gradlew clean assembleRelease
 
       - name: Build Android App Bundle
-        run: |
-          ./gradlew bundleRelease
+        run: ./gradlew bundleRelease
 
       - name: Upload release artifacts
         uses: actions/upload-artifact@v4
         with:
           name: release-apks
           path: |
-            unimo/app/build/outputs/apk/release/*.apk
-            unimo/app/build/outputs/bundle/release/*.aab
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/bundle/release/*.aab
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -78,7 +64,7 @@ jobs:
           tag_name: ${{ github.ref_name }}
           name: "Release ${{ github.ref_name }}"
           files: |
-            unimo/app/build/outputs/apk/release/*.apk
-            unimo/app/build/outputs/bundle/release/*.aab
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/bundle/release/*.aab
           draft: false
           prerelease: false
