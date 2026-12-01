@@ -24,7 +24,7 @@ workmanager = "2.9.0"
 # No AppAuth-Android per rules (FP-3, Appendix A)
 
 [libraries]
-kotlin-stdlib = "kotlin-2.0.21"
+kotlin-stdlib = "org.jetbrains.kotlin:kotlin-stdlib:2.0.21"
 kotlinx_serialization_json = "org.jetbrains.kotlinx:kotlinx-serialization-json:1.3.9"
 junit = "junit:junit:4.13.2"
 mockk = "org.mockito:mockk:1.13.6"
