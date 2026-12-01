@@ -1,0 +1,5 @@
+session-ses_*.md
+.env*
+local.properties
+*.keystore
+google-services.json
