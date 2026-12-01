@@ -13,9 +13,12 @@ if not exist "%GRADLE_USER_HOME%\wrapper\gradle-wrapper.jar" (
     curl -s -o "%GRADLE_USER_HOME%\wrapper\gradle-%GRADLE_WRAPPER_VERSION%-all.zip" "https://services.gradle.org/distributions/gradle-%GRADLE_WRAPPER_VERSION%-all.zip" 2>nul
 )
 
-:: Run Gradle
-set JAVA_HOME=%SystemRoot%\System32\config\systemdefinesystemroot%\..\..\EclipseAdoptium\jdk-17.0.20.101-hotspot
-"%JAVA_HOME%\bin\java.exe" -Dgradle.user.home="%GRADLE_USER_HOME%" -jar "%GRADLE_USER_HOME%\wrapper\gradle-wrapper.jar" %*
+:: Run Gradle - use system JAVA_HOME or fall back to installed JDK
+set JAVA_HOME=%JAVA_HOME%
+if not defined JAVA_HOME (
+    set JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot
+)
+"%JAVA_HOME%\bin\java.exe" -Dgradle.user.home=%GRADLE_USER_HOME% -jar "%GRADLE_USER_HOME%\wrapper\gradle-wrapper.jar" %*
 
 echo.
 echo Gradle build complete.
