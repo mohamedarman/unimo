@@ -1,6 +1,6 @@
 plugins {
-    id("org.jetbrains.kotlin.jvm") version "2.0.21" apply true
-    id("com.android.library") version "8.7.3" apply true
+    id("org.jetbrains.kotlin.jvm")
+    id("com.android.library")
 }
 
 android {
