@@ -6,13 +6,13 @@
 
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 GRADLE_VERSION="8.11.1"
-GRADLE_USER_HOME="${HOME:-${HOME}}/ .gradle"
+GRADLE_USER_HOME="${HOME:-${HOME}}/.gradle"
 
 # Try to find cached Gradle distribution
 WRAPPER_JAR="$GRADLE_USER_HOME/wrapper/gradle-wrapper.jar"
 WRAPPER_PROPERTIES="$PROJECT_DIR/gradle-wrapper.properties"
 
-if [ ! - "$WRAPPER_JAR" ]; then
+if [ ! -e "$WRAPPER_JAR" ]; then
   echo "Gradle wrapper JAR not found. Attempting download from services.gradle.org..."
   mkdir -p "$GRADLE_USER_HOME/wrapper"
   if command -v curl >/dev/null 2>&1; then
@@ -32,7 +32,7 @@ else
 fi
 
 # Execute Gradle wrapper
-if [ - "$WRAPPER_JAR" ]; then
+if [ -e "$WRAPPER_JAR" ]; then
   exec "$JAVA" -Dgradle.user.home="$GRADLE_USER_HOME" -jar "$WRAPPER_JAR" "$@"
 else
   echo "ERROR: Gradle wrapper JAR not found. Cannot run Gradle build."
