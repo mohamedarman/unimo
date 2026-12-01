@@ -43,7 +43,3 @@ glide = "glide-4.16.0"
 # Custom/utility libs
 redactor = "1.0.0"  # internal logging redaction
 
-[plugins]
-kotlin-android = "org.jetbrains.kotlin.android"
-kotlin-android.extensions = "org.jetbrains.kotlin.android.extensions"
-kotlin-kapt = "org.jetbrains.kotlin.kapt"
